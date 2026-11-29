@@ -845,6 +845,18 @@ body[data-theme="light"] .court-cell.best-eff {
   align-items: center;
   gap: 0.4rem;
 }
+.video-source-file-actions {
+  display: contents;
+}
+.video-scout-file-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.video-scout-file-actions .file-btn,
+.video-scout-file-actions button {
+  white-space: nowrap;
+}
 .video-player-wrap--scout {
   position: relative;
   width: 100%;

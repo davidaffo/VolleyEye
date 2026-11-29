@@ -1,6 +1,34 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
+test('la formazione confermata a 0-0 sopravvive al ricaricamento', async ({ page }) => {
+  await openApp(page);
+  const match = JSON.parse(readFileSync('match_demo.json', 'utf8')).state;
+  Object.assign(match, { events: [], currentSet: 1, setStarts: {}, setResults: {}, scoreOverrides: {}, matchFinished: false, videoScoutMode: true });
+  await page.evaluate(async snapshot => {
+    const app = window.VolleyEye.app;
+    await app.invoke('applyImportedMatch', snapshot, { silent: true });
+    await app.invoke('saveState', { persistLocal: true });
+    await app.invoke('enterSelectedMatch');
+    await app.invoke('flushStorage');
+  }, match);
+  const players = await page.evaluate(() => window.VolleyEye.app.getMatchSnapshot().players);
+  await page.evaluate(async players => {
+    const app = window.VolleyEye.app;
+    for (let i = 0; i < 6; i++) await app.invoke('changeNextSetPlayer', 'our', i, players[i]);
+    await app.invoke('applyNextSetDraft');
+    await app.invoke('changeReactOpponentSkill', 'attack', false);
+  }, players);
+  const before = await page.evaluate(() => window.VolleyEye.app.getMatchSnapshot());
+  expect(before.setStarts[1].our.court.filter(slot => slot.main)).toHaveLength(6);
+  await page.reload();
+  await page.waitForFunction(() => document.documentElement.dataset.appReady === 'true');
+  const after = await page.evaluate(() => window.VolleyEye.app.getMatchSnapshot());
+  expect(after.setStarts[1]).toEqual(before.setStarts[1]);
+  expect(after.court).toEqual(before.court);
+  expect(after.opponentSkillConfig.attack).toBe(false);
+});
+
 test('video: la scorciatoia per il tipo di alzata mantiene visibile la vista', async ({ page }) => {
   const errors = await openApp(page);
   await page.locator('#btn-load-match').click();

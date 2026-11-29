@@ -53,6 +53,7 @@ export function VideoSourceControls({ scout = false }) {
   const load = () => run("handleYoutubeUrlLoad", url);
   return (
     <>
+      <div className={scout ? "video-scout-file-actions" : "video-source-file-actions"}>
       <label
         id={"video-file-picker" + suffix}
         className="file-btn"
@@ -73,6 +74,8 @@ export function VideoSourceControls({ scout = false }) {
         clearAfter
         onFile={(file) => run("handleVideoFileChange", file)}
       />
+      {scout && <VideoDetachButton scout />}
+      </div>
       {!scout && (
         <>
           <VideoActionButton

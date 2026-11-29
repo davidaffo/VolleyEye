@@ -1,9 +1,9 @@
 {
   "appName": "VolleyEye",
-  "baseVersion": "0.25.0",
-  "version": "0.25.0+489.e089cb0",
-  "commitCount": 489,
-  "commitHash": "e089cb0",
-  "cacheVersion": "v0.25.0-489-e089cb0",
-  "buildDate": "2026-11-25T22:00:04.589Z"
+  "baseVersion": "0.25.1",
+  "version": "0.25.1+491.92a593f",
+  "commitCount": 491,
+  "commitHash": "92a593f",
+  "cacheVersion": "v0.25.1-491-92a593f",
+  "buildDate": "2026-11-29T22:11:40.697Z"
 }
