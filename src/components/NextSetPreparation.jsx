@@ -149,7 +149,7 @@ export function NextSetPreparation() {
           <h3 id="next-set-title">Preparazione set {view.setNum}</h3>
           <button
             id="next-set-close"
-            className={"pill-remove" + (first ? " hidden" : "")}
+            className="pill-remove"
             type="button"
             aria-label="Chiudi"
             onClick={() => run("closeNextSetModal")}
@@ -254,7 +254,7 @@ export function NextSetPreparation() {
             </button>
             <button
               id="next-set-cancel"
-              className={"secondary" + (first ? " hidden" : "")}
+              className="secondary"
               onClick={() => run("closeNextSetModal")}
             >
               Annulla

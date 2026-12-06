@@ -70,7 +70,7 @@ import { getRawDefaultStartForScope } from "../features/teams/set-start-model.js
 import { getCourtShape } from "../features/teams/court-model.js";
 import { session as scoutUiState } from "../features/state/scout-ui.js";
 import { listTeamsFromStorage } from "../features/teams/storage/team-repository.js";
-import { selectArchivedMatch } from "../features/core/runtime-view.js";
+import { selectArchivedMatch, needsInitialSetPreparation } from "../features/core/runtime-view.js";
 import { applyImportedMatch } from "../features/io/match-io.js";
 import { exportMatchToFile } from "../features/io/exports.js";
 import { exportDataVolleyToFile } from "../features/io/datavolley-export.js";
@@ -342,7 +342,7 @@ export const actions = createCommands({
   },
   handleManualScore,
   endMatch,
-  prepareNextSet: () => openNextSetModal((matchState.state.currentSet || 1) + 1),
+  prepareNextSet: () => openNextSetModal((matchState.state.currentSet || 1) + (needsInitialSetPreparation() ? 0 : 1)),
   navigateToTab,
   setActiveTab,
   setActiveAggTab,

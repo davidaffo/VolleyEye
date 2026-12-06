@@ -1,6 +1,35 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
+test('la preparazione iniziale si chiude e si riapre senza avviare il set', async ({ page }) => {
+  await openApp(page);
+  const match = JSON.parse(readFileSync('match_demo.json', 'utf8')).state;
+  Object.assign(match, { events: [], currentSet: 1, setStarts: {}, setResults: {}, scoreOverrides: {}, matchFinished: false });
+  await page.evaluate(async snapshot => {
+    const app = window.VolleyEye.app;
+    await app.invoke('applyImportedMatch', snapshot, { silent: true });
+    await app.invoke('saveState', { persistLocal: true });
+    await app.invoke('enterSelectedMatch');
+    await app.invoke('flushStorage');
+  }, match);
+  const dialog = page.locator('#next-set-inline');
+  await expect(dialog).toBeVisible();
+  await dialog.locator('#next-set-close').click();
+  await expect(dialog).toBeHidden();
+  await expect(page.locator('#btn-score-for-plus')).toBeDisabled();
+  await expect(page.locator('#btn-open-live-team-editor')).toBeEnabled();
+  await expect(page.locator('#court-area')).toBeHidden();
+  await expect(page.locator('#btn-next-set')).toBeHidden();
+  await page.getByRole('button', { name: 'Prepara set', exact: true }).click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('#next-set-title')).toHaveText('Preparazione set 1');
+  await dialog.locator('#next-set-start').click();
+  await expect(dialog).toBeHidden();
+  expect((await page.evaluate(() => window.VolleyEye.app.getMatchSnapshot())).setStarts[1]).toBeTruthy();
+  await expect(page.locator('#court-area')).toBeVisible();
+  await expect(page.locator('#btn-next-set')).toHaveText('Set successivo');
+});
+
 test('la formazione confermata a 0-0 sopravvive al ricaricamento', async ({ page }) => {
   await openApp(page);
   const match = JSON.parse(readFileSync('match_demo.json', 'utf8')).state;

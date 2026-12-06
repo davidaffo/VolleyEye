@@ -87,12 +87,12 @@ export function NextSetButton({ children, ...props }) {
   return (
     <CommandButton
       {...props}
-      disabled={!!view.scoutControlsDisabled}
+      disabled={!!view.scoutControlsDisabled && !view.needsInitialSetPreparation}
       command="prepareNextSet"
       args={[]}
       onError={reportScoreControlsError}
     >
-      {children}
+      {view.needsInitialSetPreparation ? "Prepara set" : children}
     </CommandButton>
   );
 }

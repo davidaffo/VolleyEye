@@ -10,6 +10,11 @@ import { getTimeoutCountForSet, getTimeoutOppCountForSet, getSubstitutionCountFo
 import { session as rosterLineupState } from "../state/roster-lineup.js";
 import { session as scoutUiState } from "../state/scout-ui.js";
 
+export function needsInitialSetPreparation() {
+  const set = matchState.state.currentSet || 1;
+  return !(matchState.state.events?.length) && !matchState.state.setStarts?.[set];
+}
+
 export function publishScoutControlState(disabled) {
   applicationState.scoutControlsDisabled = !!disabled;
   publishRuntimeView();
@@ -71,6 +76,7 @@ export function publishRuntimeView() {
     scoreLabel: score.totalFor + " - " + score.totalAgainst,
     setWinLabel: setScore.for + " - " + setScore.against,
     matchFinished: !!matchState.state.matchFinished,
+    needsInitialSetPreparation: needsInitialSetPreparation(),
     scoutControlsDisabled: applicationState.scoutControlsDisabled,
     timeoutsOur: Math.max(0, MAX_TIMEOUTS_PER_SET - getTimeoutCountForSet(set)),
     timeoutsOpponent: Math.max(
@@ -99,7 +105,7 @@ export function updateMatchStatusUI() {
   const teamReady = isTeamReadyForScout();
 
   if (!scoutUiState.nextSetModalOpen) {
-    setScoutControlsDisabled(finished || !teamReady);
+    setScoutControlsDisabled(finished || !teamReady || needsInitialSetPreparation());
   }
   document.body.dataset.teamReady = teamReady ? "true" : "false";
   document.body.dataset.matchFinished = finished ? "true" : "false";

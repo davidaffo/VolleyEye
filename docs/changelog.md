@@ -5,6 +5,10 @@ Le voci storiche riportano i messaggi originali dei commit e i relativi collegam
 
 Prima della versione 0.1.0 il progetto era già in sviluppo, ma non aveva una numerazione di release registrata.
 
+## 0.25.2 — 2026-12-06
+
+- La preparazione del primo set può essere chiusa e riaperta dal campo centrale, consentendo di modificare le squadre o uscire dalla partita prima di avviare il set.
+
 ## 0.25.1 — 2026-11-29
 
 - Spostato il pulsante per aprire il video in una finestra vicino a «Carica video» nello scout live, liberando spazio nel riquadro video.

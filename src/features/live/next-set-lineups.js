@@ -11,7 +11,7 @@ import { setLineupOpen, publishLineupView } from "./lineup-view.js";
 import { session as matchState } from "../../../js/globals.js";
 import { renderLineupModal } from "./lineup-editor.js";
 import { cancelPartialSkillFlowForScope } from "../scout/selection-state.js";
-import { setScoutControlsDisabled, renderLiveScore, updateMatchStatusUI, publishRuntimeView } from "../core/runtime-view.js";
+import { setScoutControlsDisabled, renderLiveScore, updateMatchStatusUI, publishRuntimeView, needsInitialSetPreparation } from "../core/runtime-view.js";
 import { applySetChange } from "./live-score-and-set.js";
 import { syncCourtSideLayout, renderPlayers, renderOpponentPlayers } from "./team-rendering.js";
 import { setRotation, setOpponentRotation } from "../teams/court/court-ui-bootstrap.js";
@@ -85,14 +85,12 @@ export function openNextSetModal(setNum) {
   publishNextSetView();
 }
 
-export function closeNextSetModal({ force = false } = {}) {
+export function closeNextSetModal() {
   if (!scoutUiState.elNextSetInline) return;
-  if (!force && scoutUiState.nextSetDraft && scoutUiState.nextSetDraft.setNum === 1) return;
-
   scoutUiState.nextSetDraft = null;
   scoutUiState.nextSetModalOpen = false;
   publishNextSetView();
-  setScoutControlsDisabled(!!matchState.state.matchFinished);
+  updateMatchStatusUI();
   scoutUiState.nextSetDragName = "";
   scoutUiState.nextSetDragFromIdx = null;
   scoutUiState.nextSetDragScope = null;
@@ -174,13 +172,10 @@ export function applyNextSetDraft() {
 
   renderOpponentPlayers();
   publishRuntimeView();
-  closeNextSetModal({ force: true });
+  closeNextSetModal();
 }
 
 export function shouldOpenNextSetModal() {
-  const hasEvents = matchState.state.events && matchState.state.events.length > 0;
-  const currentSet = matchState.state.currentSet || 1;
-  const hasStart = matchState.state.setStarts && matchState.state.setStarts[currentSet];
   const activeTab = document && document.body ? document.body.dataset.activeTab : "";
-  return activeTab === "scout" && !hasEvents && !hasStart;
+  return activeTab === "scout" && needsInitialSetPreparation();
 }

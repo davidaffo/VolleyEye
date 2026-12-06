@@ -756,6 +756,11 @@ body[data-theme="light"] .mobile-toolbar-button {
 .scout-col-center .players-area {
   height: auto;
 }
+.scout-prepare-set {
+  display: grid;
+  place-items: center;
+  min-height: 16rem;
+}
 .scout-col-right {
   display: flex;
   flex-direction: column;

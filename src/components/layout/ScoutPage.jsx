@@ -20,8 +20,11 @@ import { EventTable } from "../EventTable.jsx";
 import { NextSetPreparation } from "../NextSetPreparation.jsx";
 import { CurrentSetControl, SetWinScore, MatchPauseButton, NextSetButton } from "../ScoreControls.jsx";
 import { LiveScoreValue } from "../RuntimeControls.jsx";
+import { useViewStore } from "../../hooks/useViewStore.js";
+import { runtimeStore } from "../../state/runtime-store.mjs";
 
 export function ScoutPage() {
+  const { needsInitialSetPreparation } = useViewStore(runtimeStore);
   return (
     <TabPanel className="tab-panel scout-live" data-tab="scout">
       <ScoutDrawerBackdrop
@@ -44,7 +47,7 @@ export function ScoutPage() {
               <div className="score-top-row">
                 <NextSetButton
                   id="btn-next-set"
-                  className="small secondary score-top-action score-top-action-left"
+                  className={"small secondary score-top-action score-top-action-left" + (needsInitialSetPreparation ? " hidden" : "")}
                 >
                   {"Set successivo"}
                 </NextSetButton>
@@ -166,7 +169,12 @@ export function ScoutPage() {
           </ScoutWidgetZone>
           <ScoutWidgetZone className="scout-widget-zone scout-widget-zone--center" data-scout-widget-zone="center-court">
             <ScoutWidgetPortal className="scout-widget scout-court-widget" data-scout-widget="court">
-          <div className="set-type-wrapper">
+          {needsInitialSetPreparation && (
+            <div className="scout-prepare-set">
+              <NextSetButton className="primary">Prepara set</NextSetButton>
+            </div>
+          )}
+          <div className={"set-type-wrapper" + (needsInitialSetPreparation ? " hidden" : "")}>
             <div
               className="set-type-shortcuts set-type-inline"
               id="set-type-shortcuts"
@@ -180,7 +188,7 @@ export function ScoutPage() {
               <SetTypeShortcuts />
             </div>
           </div>
-          <div className="players-area" id="court-area">
+          <div className={"players-area" + (needsInitialSetPreparation ? " hidden" : "")} id="court-area">
             <div id="court-overlay" />
             <SingleTeamOpponentPanel />
             <ScoutTeamPanel scope="opponent" />

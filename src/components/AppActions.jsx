@@ -61,11 +61,12 @@ export function AppActionButton({ id, children, ...props }) {
   const controls = useViewStore(runtimeStore);
   const entry = actions[id];
   const [command, scoutOnly, scope] = Array.isArray(entry) ? entry : [entry, false];
+  const teamEditor = id === "btn-open-live-team-editor" || id === "btn-open-live-opponent-team-editor";
   return (
     <CommandButton
       id={id}
       {...props}
-      disabled={props.disabled || (scoutOnly && !!controls.scoutControlsDisabled)}
+      disabled={props.disabled || (scoutOnly && !!controls.scoutControlsDisabled && !(teamEditor && controls.needsInitialSetPreparation && !controls.matchFinished))}
       command="runReactAppAction"
       args={scope ? [command, scope] : [command]}
       immediate
@@ -99,7 +100,7 @@ export function ScoutDrawerButton({ drawer, children, ...props }) {
   return (
     <CommandButton
       {...props}
-      disabled={!!controls.scoutControlsDisabled}
+      disabled={!!controls.scoutControlsDisabled && !(controls.needsInitialSetPreparation && !controls.matchFinished)}
       command="changeReactScoutDrawer"
       args={[drawer]}
       immediate
