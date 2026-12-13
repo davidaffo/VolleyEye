@@ -5,6 +5,13 @@ Le voci storiche riportano i messaggi originali dei commit e i relativi collegam
 
 Prima della versione 0.1.0 il progetto era già in sviluppo, ma non aveva una numerazione di release registrata.
 
+## 0.25.3 — 2026-12-13
+
+- Nel tabellino la sezione Muro mostra anche gli errori di invasione.
+- I filtri delle due squadre in Analisi e Video mostrano i colori della squadra per distinguerle più facilmente.
+- La scelta dell'alzatrice dopo un attacco include le giocatrici attive e i liberi, anche quando il libero è uscito dopo il punto.
+- La formazione predefinita carica anche le giocatrici successive a una fuori rosa, mantenendo vuota la sua posizione.
+
 ## 0.25.2 — 2026-12-06
 
 - La preparazione del primo set può essere chiusa e riaperta dal campo centrale, consentendo di modificare le squadre o uscire dalla partita prima di avviare il set.

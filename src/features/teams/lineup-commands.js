@@ -10,7 +10,7 @@ import { saveState } from "../storage/save-state.js";
 export function applyDefaultLineup(names = [], rotation = 1) {
   ensureCourtShape();
   const valid = new Set(matchState.state.players || []);
-  const lineup = Array.isArray(names) ? names.filter(name => name && valid.has(name)) : [];
+  const lineup = Array.isArray(names) ? names.map(name => name && valid.has(name) ? name : "") : [];
   matchState.state.court = Array.from({ length: 6 }, (_, idx) => ({ main: lineup[idx] || "" }));
   const rot = Number.isFinite(rotation) ? rotation : parseInt(rotation, 10) || 1;
   matchState.state.rotation = Math.min(6, Math.max(1, rot));
@@ -24,7 +24,7 @@ export function applyOpponentDefaultLineup(names = [], rotation = 1) {
   matchState.state.opponentAutoRoleBaseCourt = null;
   matchState.state.opponentLiberoAutoMap = {};
   const valid = new Set(matchState.state.opponentPlayers || []);
-  const lineup = Array.isArray(names) ? names.filter(name => name && valid.has(name)) : [];
+  const lineup = Array.isArray(names) ? names.map(name => name && valid.has(name) ? name : "") : [];
   matchState.state.opponentCourt = Array.from({ length: 6 }, (_, idx) => ({ main: lineup[idx] || "" }));
   const rot = Number.isFinite(rotation) ? rotation : parseInt(rotation, 10) || 1;
   matchState.state.opponentRotation = Math.min(6, Math.max(1, rot));

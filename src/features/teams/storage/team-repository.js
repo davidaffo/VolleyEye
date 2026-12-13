@@ -182,7 +182,7 @@ export function normalizeTeamPayload(raw, fallbackName = "") {
   const officialCode = typeof raw.officialCode === "string" ? raw.officialCode.trim() : "";
   const officialId = typeof raw.officialId === "string" ? raw.officialId.trim() : "";
   const makeId = () => generatePlayerId();
-  const rawDefaultLineup = Array.isArray(raw.defaultLineup) ? normalizePlayers(raw.defaultLineup) : [];
+  const rawDefaultLineup = Array.isArray(raw.defaultLineup) ? raw.defaultLineup.slice(0, 6) : [];
   const rawDefaultRotation = parseInt(raw.defaultRotation, 10);
   const defaultRotation =
     Number.isFinite(rawDefaultRotation) && rawDefaultRotation >= 1 && rawDefaultRotation <= 6
@@ -247,8 +247,15 @@ export function normalizeTeamPayload(raw, fallbackName = "") {
         : playersDetailed.filter(p => p.role === "L" && !p.out).map(p => p.name)
     );
     const captains = playersDetailed.filter(p => p.isCaptain && !p.out).map(p => p.name).slice(0, 1);
-    const activeNames = new Set(playersDetailed.filter(player => !player.out).map(player => player.name));
-    const defaultLineup = canonicalizeNames(rawDefaultLineup).filter(name => activeNames.has(name));
+    const seenLineup = new Set();
+    const defaultLineup = rawDefaultLineup.map(value => {
+      const key = String(value || "").trim().replace(/\s+/g, " ").toLowerCase();
+      const name = canonicalNames.get(key) || "";
+      if (!name || seenLineup.has(name)) return "";
+      seenLineup.add(name);
+      return name;
+    });
+    while (defaultLineup.length && !defaultLineup[defaultLineup.length - 1]) defaultLineup.pop();
     const preferredCanonical = canonicalNames.get(rawPreferredLibero.toLowerCase()) || "";
     const preferredLibero = liberos.includes(preferredCanonical) ? preferredCanonical : liberos[0] || "";
     return {
@@ -401,7 +408,9 @@ export function extractRosterFromTeam(team) {
     staff: normalized.staff || rosterLineupState.DEFAULT_STAFF,
     playersDetailed: normalized.playersDetailed || [],
     captains,
-    defaultLineup: Array.isArray(normalized.defaultLineup) ? normalized.defaultLineup : [],
+    defaultLineup: Array.isArray(normalized.defaultLineup)
+      ? normalized.defaultLineup.map(name => (normalized.playersDetailed || []).some(p => p.name === name && !p.out) ? name : "")
+      : [],
     defaultRotation: normalized.defaultRotation || 1,
     preferredLibero
   };

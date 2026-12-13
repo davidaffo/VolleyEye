@@ -198,13 +198,15 @@ for (const both of [false, true])
           ),
         );
       const attackHeader = view.headers[1].findIndex(cell => cell.text === "% Err");
+      const blockErrorHeader = view.headers[1].findIndex(cell => cell.text === "Err" && cell.className === "skill-col skill-block");
       assert.ok(attackHeader > 0);
       const legacyRows = nativeRows(view.rows).map((row, index) => {
         if (view.rows[index].className === "agg-body-header") return row
-          .filter(cell => cell.text !== "Azioni" && cell.text !== "% Err" && cell.text !== "Ruolo")
-          .map(cell => cell.text === "Attacco" ? { ...cell, span: cell.span - 1 } : cell);
-        if (row.length === 1 && row[0].span > 1) return [{ ...row[0], span: row[0].span - 3 }];
+          .filter((cell, cellIndex) => cell.text !== "Azioni" && cell.text !== "% Err" && cell.text !== "Ruolo" && !(cell.text === "Err" && view.rows[index].cells[cellIndex].className === "skill-col skill-block"))
+          .map(cell => ["Attacco", "Muro"].includes(cell.text) ? { ...cell, span: cell.span - 1 } : cell);
+        if (row.length === 1 && row[0].span > 1) return [{ ...row[0], span: row[0].span - 4 }];
         row = row.filter((cell, cellIndex) => cellIndex !== 1);
+        row = row.filter((cell, cellIndex) => cellIndex !== blockErrorHeader + 2);
         row = row.filter((cell, cellIndex) => cellIndex !== attackHeader + 2);
         if (row.length > 4 && row[4].text !== "Azioni") return [...row.slice(0, 4), ...row.slice(5)];
         return row.filter(cell => cell.text !== "Azioni");
@@ -216,9 +218,9 @@ for (const both of [false, true])
         JSON.parse(
           JSON.stringify(
             view.headers.map((cells) =>
-              cells.filter(cell => cell.text !== "Azioni" && cell.text !== "% Err" && cell.text !== "Ruolo").map((cell) => ({
+              cells.filter(cell => cell.text !== "Azioni" && cell.text !== "% Err" && cell.text !== "Ruolo" && !(cell.text === "Err" && cell.className === "skill-col skill-block")).map((cell) => ({
                 text: String(cell.text ?? ""),
-                span: (cell.colspan || 1) - (cell.text === "Attacco" ? 1 : 0),
+                span: (cell.colspan || 1) - (["Attacco", "Muro"].includes(cell.text) ? 1 : 0),
               })),
             ),
           ),

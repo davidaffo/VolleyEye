@@ -23,20 +23,18 @@ export function publishAttackSetterOptions(scope, setterIndex) {
   const players = getPlayersForScope(scope),
     numbers = getPlayerNumbersForScope(scope),
     liberos = new Set(getLiberosForScope(scope));
-  const shaped = ensureCourtShapeFor(
-      scope === "opponent" ? matchState.state.opponentCourt : matchState.state.court,
-    ),
-    inCourt = new Set();
-  shaped.forEach((slot) => {
-    if (slot.main) inCourt.add(slot.main);
-    if (slot.replaced) inCourt.add(slot.replaced);
-  });
+  const inCourt = new Set();
+  ensureCourtShapeFor(scope === "opponent" ? matchState.state.opponentCourt : matchState.state.court)
+    .forEach(slot => {
+      if (slot.main) inCourt.add(slot.main);
+      if (slot.replaced) inCourt.add(slot.replaced);
+    });
   const videoAnalysis = document.body.dataset.activeTab === "video";
   const options = [
     Object.freeze({ index: null, label: "—", className: "base-modal-btn" }),
   ];
   players.forEach((name, index) => {
-    if (!videoAnalysis && !inCourt.has(name)) return;
+    if (!videoAnalysis && !inCourt.has(name) && !liberos.has(name)) return;
     options.push(
       Object.freeze({
         index,

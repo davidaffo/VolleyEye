@@ -54,6 +54,7 @@ export function publishReactSplitFilter(
       groups.map((group) =>
         Object.freeze({
           id: `${id}-${group.scope}`,
+          scope: group.scope,
           label: getTeamNameForScope(group.scope),
           options: Object.freeze(
             group.options.map((option) => Object.freeze({ ...option })),

@@ -62,7 +62,7 @@ export function updatePlayersList(newPlayers, options = {}) {
         : nextLiberos[0] || "";
   const lineupNames =
     Array.isArray(defaultLineupNames) && defaultLineupNames.length > 0
-      ? normalizePlayers(defaultLineupNames).filter(name => normalized.includes(name))
+      ? defaultLineupNames.map(name => normalized.includes(name) ? name : "")
       : normalized;
 
   if (!changed) {

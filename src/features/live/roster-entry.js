@@ -87,10 +87,10 @@ export function applyPlayersToTeamManagerDraft(names, numbers, liberos, mode = "
   }
   rosterLineupState.teamManagerState.players = nextPlayers;
   const validLineupNames = new Set(
-    nextPlayers.filter(player => !player.out && player.role !== "L").map(player => player.name)
+    nextPlayers.filter(player => player.role !== "L").map(player => player.name)
   );
-  rosterLineupState.teamManagerState.defaultLineup = normalizePlayers(rosterLineupState.teamManagerState.defaultLineup || []).filter(name =>
-    validLineupNames.has(name)
+  rosterLineupState.teamManagerState.defaultLineup = (rosterLineupState.teamManagerState.defaultLineup || []).map(name =>
+    validLineupNames.has(name) ? name : ""
   );
   const nextLiberos = nextPlayers
     .filter(player => !player.out && player.role === "L")

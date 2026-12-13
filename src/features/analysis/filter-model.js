@@ -286,10 +286,10 @@ export function matchScopedIndexFilter(selectedSet, scope, idx) {
 
 export function getTeamFilterOptions() {
   const options = [
-    { value: "our", label: getTeamNameForScope("our") }
+    { value: "our", label: getTeamNameForScope("our"), scope: matchState.state.useOpponentTeam ? "our" : undefined }
   ];
   if (matchState.state.useOpponentTeam) {
-    options.push({ value: "opponent", label: getTeamNameForScope("opponent") });
+    options.push({ value: "opponent", label: getTeamNameForScope("opponent"), scope: "opponent" });
   }
   return options;
 }

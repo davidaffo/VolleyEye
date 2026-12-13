@@ -173,7 +173,7 @@ export function buildTeamManagerStateFromSource(source, scope = "our") {
   );
   const defaultLineup =
     normalized && Array.isArray(normalized.defaultLineup)
-      ? normalized.defaultLineup.filter(name => playersDetailed.some(p => p.name === name && !p.out))
+      ? normalized.defaultLineup.map(name => playersDetailed.some(p => p.name === name) ? name : "")
       : [];
   const basePreferred = normalized && typeof normalized.preferredLibero === "string" ? normalized.preferredLibero : "";
   const liberoNames = playersDetailed.filter(p => p.role === "L" && !p.out).map(p => p.name);
@@ -343,8 +343,8 @@ export function refreshTeamManagerPlayersFromState() {
   });
   enforceSingleCaptainFlag(playersDetailed, (matchState.state.captains || [])[0] || "");
   rosterLineupState.teamManagerState.players = playersDetailed;
-  rosterLineupState.teamManagerState.defaultLineup = normalizePlayers(rosterLineupState.teamManagerState.defaultLineup || []).filter(name =>
-    basePlayers.includes(name)
+  rosterLineupState.teamManagerState.defaultLineup = (rosterLineupState.teamManagerState.defaultLineup || []).map(name =>
+    basePlayers.includes(name) ? name : ""
   );
   renderTeamManagerTable();
 }
@@ -443,8 +443,8 @@ export function collectTeamManagerPayload() {
       })),
     ((rosterLineupState.teamManagerState.players || []).find(player => player && player.isCaptain) || {}).name || ""
   );
-  const defaultLineup = normalizePlayers(rosterLineupState.teamManagerState.defaultLineup || [])
-    .filter(name => playersDetailed.some(p => p.name === name && !p.out))
+  const defaultLineup = (rosterLineupState.teamManagerState.defaultLineup || [])
+    .map(name => playersDetailed.some(p => p.name === name) ? name : "")
     .slice(0, 6);
   const defaultRotation =
     rosterLineupState.teamManagerState.defaultRotation && rosterLineupState.teamManagerState.defaultRotation >= 1 && rosterLineupState.teamManagerState.defaultRotation <= 6

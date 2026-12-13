@@ -20,7 +20,7 @@ export function AnalysisFilter({ id, className }) {
   const view = filterStore.getView(id);
   const options = (items, groupId) =>
     items.map((option, index) => (
-      <label key={index} className={view.triState ? (view.selected.includes(String(option.value)) ? 'filter-option--included' : view.excluded?.includes(String(option.value)) ? 'filter-option--excluded' : 'filter-option--neutral') : undefined}>
+      <label key={index} data-team-scope={option.scope} className={view.triState ? (view.selected.includes(String(option.value)) ? 'filter-option--included' : view.excluded?.includes(String(option.value)) ? 'filter-option--excluded' : 'filter-option--neutral') : undefined}>
         <input
           type={view.type}
           name={view.name}
@@ -49,7 +49,7 @@ export function AnalysisFilter({ id, className }) {
     <div id={id} className={className}>
       {view.groups.length
         ? view.groups.map((group) => (
-            <div className="filter-scope-group" key={group.id}>
+            <div className="filter-scope-group" data-team-scope={group.scope} key={group.id}>
               <div className="filter-scope-title">{group.label}</div>
               <div id={group.id} className="analysis-filter__options">
                 {options(group.options, group.id)}

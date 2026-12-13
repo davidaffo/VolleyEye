@@ -33,6 +33,28 @@
 body[data-theme="light"] .filter-scope-group {
   border-color: rgba(15, 23, 42, 0.15);
 }
+:is(.filter-scope-group, .analysis-filter__options > label)[data-team-scope="our"] {
+  background-color: #172f54;
+  border-color: #315e9d;
+}
+:is(.filter-scope-group, .analysis-filter__options > label)[data-team-scope="opponent"] {
+  background-color: #501e25;
+  border-color: #98404a;
+}
+body[data-theme="light"] :is(.filter-scope-group, .analysis-filter__options > label)[data-team-scope="our"] {
+  background-color: #dbeafe;
+  border-color: #93b9ec;
+}
+body[data-theme="light"] :is(.filter-scope-group, .analysis-filter__options > label)[data-team-scope="opponent"] {
+  background-color: #fee2e2;
+  border-color: #eca5a5;
+}
+.analysis-filter__options > label[data-team-scope] {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 0.4rem;
+  padding: 0.18rem 0.35rem;
+}
 .analysis-filter__options input {
   accent-color: #2563eb;
 }

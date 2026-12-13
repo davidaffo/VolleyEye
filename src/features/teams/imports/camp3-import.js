@@ -154,8 +154,8 @@ export async function importCamp3IntoTeamManager(file) {
   const plan = buildCamp3ImportPlanFromDraft(editedDraft);
   if (!plan) return;
   rosterLineupState.teamManagerState.players = plan.nextPlayers;
-  rosterLineupState.teamManagerState.defaultLineup = normalizePlayers(rosterLineupState.teamManagerState.defaultLineup || []).filter(name =>
-    plan.nextPlayers.some(player => player.name === name && !player.out && player.role !== "L")
+  rosterLineupState.teamManagerState.defaultLineup = (rosterLineupState.teamManagerState.defaultLineup || []).map(name =>
+    plan.nextPlayers.some(player => player.name === name && player.role !== "L") ? name : ""
   );
   const liberoNames = plan.nextPlayers.filter(player => player.role === "L" && !player.out).map(player => player.name);
   if (!liberoNames.includes(rosterLineupState.teamManagerState.preferredLibero)) {
