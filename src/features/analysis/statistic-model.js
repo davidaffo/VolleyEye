@@ -16,7 +16,7 @@ export function buildSkillEntries(skill, counts, passAces = 0) {
     ? countPointsForSkill(counts, skill) || 0 : 0;
   const values = {
     Tot: total,
-    Err: skill === 'block' ? counts['/'] || 0
+    Err: skill === 'block' ? (counts['/'] || 0) + (counts['='] || 0)
       : ['serve', 'attack'].includes(skill) ? counts['='] || 0 : metrics.negativeCount || 0,
     '% Err': total > 0 ? (counts['='] || 0) / total : null,
     Ace: passAces || 0,

@@ -5,6 +5,10 @@ Le voci storiche riportano i messaggi originali dei commit e i relativi collegam
 
 Prima della versione 0.1.0 il progetto era già in sviluppo, ma non aveva una numerazione di release registrata.
 
+## 0.25.4 — 2026-12-14
+
+- Corretti gli errori a muro nel tabellino, che ora includono sia le invasioni sia i mani fuori.
+
 ## 0.25.3 — 2026-12-13
 
 - Nel tabellino la sezione Muro mostra anche gli errori di invasione.
